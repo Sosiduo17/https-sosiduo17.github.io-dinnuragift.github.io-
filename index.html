@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinnur ❤️</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh;
+  font-family:Georgia,serif;
+  color:#85435d;
+  background:linear-gradient(135deg,#fff0f5,#fbd5e5,#fff4ed);
+  overflow-x:hidden;
+}
+.container {
+  min-height:100vh; display:flex;
+  justify-content:center; align-items:center;
+  padding:30px 18px; position:relative;
+}
+.card {
+  max-width:520px; width:100%;
+  text-align:center; padding:38px 25px;
+  background:rgba(255,255,255,.76);
+  border:1px solid white;
+  border-radius:28px;
+  box-shadow:0 15px 55px #c76b8b30;
+  position:relative; z-index:2;
+  animation:appear 1.5s ease;
+}
+h1 {font-size:clamp(35px,9vw,52px);color:#d45d89;margin:12px 0;}
+h2 {color:#d45d89;font-size:25px;}
+p {font-size:18px;line-height:1.9;}
+.flower {font-size:65px;animation:sway 3s infinite ease-in-out;}
+button {
+  border:0;border-radius:30px;padding:14px 24px;
+  background:#df78a0;color:white;font-size:16px;
+  cursor:pointer;margin:9px;
+  box-shadow:0 5px 15px #d45d8940;
+}
+button:hover {transform:scale(1.05);}
+#surprise {display:none;animation:appear 1s;}
+.heart {
+  position:fixed;bottom:-40px;
+  animation:floatUp linear infinite;
+  opacity:.7;pointer-events:none;z-index:1;
+}
+@keyframes floatUp {
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+@keyframes sway {
+  0%,100% {transform:rotate(-8deg);}
+  50% {transform:rotate(8deg);}
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px);}
+  to {opacity:1;transform:translateY(0);}
+}
+footer {font-size:13px;margin-top:25px;color:#b77a91;}
+</style>
+</head>
+<body>
+<div class="container">
+  <main class="card">
+    <div class="flower">🌷</div>
+    <h1>Merhaba Dinnur ❤️</h1>
+    <p>
+      Bugün sana küçük bir sürpriz hazırladım.
+      Çünkü bazen insanın sadece sevildiğini
+      hatırlamaya ihtiyacı vardır.
+    </p>
+    <h2>Biraz dinlen olur mu? 🌸</h2>
+    <p>
+      Biliyorum çok yorgunsun...
+      Keşke şu an yanında olabilsem,
+      bütün yorgunluğunu alabilsem.
+      Sana sımsıkı sarılıp her şeyin
+      güzel olacağını söylemek isterdim.
+    </p>
+    <p>
+      Kendine iyi bak güzelim.
+      Sen benim için çok değerlisin.
+      İyi ki varsın, iyi ki hayatımdasın.
+    </p>
+    <button onclick="showSurprise()">Sana bir sürprizim var 💌</button>
+    <div id="surprise">
+      <div class="flower">💐</div>
+      <h2>Seni çok seviyorum Dinnur!</h2>
+      <p>Umarım bu küçük sürpriz yüzünde bir tebessüm oluşturur. ❤️</p>
+      <p>Şimdi gözlerini kapat ve kocaman bir sarılma hayal et. 🥰</p>
+    </div>
+    <button onclick="toggleMusic()" id="musicBtn">🎵 Müziği başlat</button>
+    <footer>Sen gülümse, dünya biraz daha güzelleşsin. ❤️</footer>
+  </main>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display="block";
+}
+const music=document.getElementById("music");
+async function toggleMusic() {
+  const btn=document.getElementById("musicBtn");
+  if(music.paused) {
+    try {
+      await music.play();
+      btn.innerText="⏸ Müziği durdur";
+    } catch(e) {
+      btn.innerText="🎵 music.mp3 dosyasını ekle";
+    }
+  } else {
+    music.pause();
+    btn.innerText="🎵 Müziği başlat";
+  }
+}
+const symbols=["❤️","💕","🌸","🌷","💗","✨"];
+function createHeart() {
+  const el=document.createElement("div");
+  el.className="heart";
+  el.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(15+Math.random()*22)+"px";
+  el.style.animationDuration=(5+Math.random()*7)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),12000);
+}
+setInterval(createHeart,450);
+</script>
+</body>
+</html>
